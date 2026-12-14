@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Arunala Love's Univers</title>
+
+  <!-- Font dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:ital,wght@0,400;0,600;1,700&display=swap" rel="stylesheet">
+
+  <!-- File gaya (warna, ukuran, posisi) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== 1. LAYAR PEMBUKA ========== -->
+  <div id="intro">
+    <div class="kartu-intro">
+      <h1 id="judul-intro">Our Univers</h1>
+
+      <!-- Gambar kecil di tengah kartu (boleh diganti <img src="foto/intro.png">) -->
+      <div class="hiasan-intro">
+        <svg viewBox="0 0 120 100" width="120" height="100" aria-hidden="true">
+          <path d="M60 92 C 20 64, 4 44, 14 24 C 24 6, 48 8, 60 28 C 72 8, 96 6, 106 24 C 116 44, 100 64, 60 92 Z"
+                fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M60 76 C 34 58, 24 46, 30 34 C 36 24, 50 26, 60 40 C 70 26, 84 24, 90 34 C 96 46, 86 58, 60 76 Z"
+                fill="#ff4f9a"/>
+        </svg>
+      </div>
+
+      <p id="subjudul-intro">A little love for you, Abayn Danadyaksya</p>
+      <button id="tombol-masuk">You Ready?</button>
+    </div>
+  </div>
+
+  <!-- ========== 2. TEMPAT GALAKSI 3D DIGAMBAR ========== -->
+  <div id="kanvas"></div>
+
+  <!-- Tempat foto-foto kenangan yang melayang -->
+  <div id="lapisan-foto"></div>
+
+  <!-- Petunjuk di bawah layar -->
+  <div id="petunjuk">Ketuk foto ❤ untuk membuka kenangan · Geser untuk memutar</div>
+
+  <!-- Tombol musik -->
+  <button id="tombol-musik" title="Musik">♪</button>
+  <audio id="musik" src="ilaymylove.mp3" loop></audio>
+
+  <!-- ========== 3. KARTU PESAN (muncul saat foto diklik) ========== -->
+  <div id="modal">
+    <div class="kartu-pesan">
+      <div class="hati-atas">❤</div>
+      <img id="modal-foto" src="" alt="Foto kenangan">
+      <h2 id="modal-judul"></h2>
+      <p id="modal-pesan"></p>
+      <button id="tombol-kembali">Kembali</button>
+    </div>
+  </div>
+
+  <!-- Library Three.js (untuk grafik 3D) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- Kode utama kita -->
+  <script src="script.js"></script>
+</body>
+</html>

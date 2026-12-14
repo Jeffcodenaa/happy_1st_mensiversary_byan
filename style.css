@@ -1,0 +1,276 @@
+/* ================= DASAR ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#kanvas {
+  position: fixed;
+  inset: 0;
+}
+
+/* ================= LAYAR PEMBUKA ================= */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: radial-gradient(circle at 50% 30%, #5a1630 0%, #2a0a18 55%, #12040a 100%);
+  transition: opacity 1.2s ease;
+}
+
+#intro.hilang {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kartu-intro {
+  width: 100%;
+  max-width: 340px;
+  padding: 40px 28px 34px;
+  text-align: center;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #3b0f22, #1c060f);
+  border: 1px solid rgba(255, 120, 170, 0.25);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 60, 140, 0.15);
+  animation: muncul 1s ease both;
+}
+
+.kartu-intro h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  line-height: 1.2;
+  color: #fff0f5;
+}
+
+.hiasan-intro {
+  margin: 26px 0 18px;
+  animation: berdetak 1.4s ease-in-out infinite;
+}
+
+.kartu-intro p {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #e7b3c8;
+  margin-bottom: 22px;
+}
+
+#tombol-masuk {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff4f9a, #ff7eb6);
+  box-shadow: 0 6px 20px rgba(255, 79, 154, 0.45);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#tombol-masuk:hover {
+  transform: scale(1.06);
+}
+
+/* ================= FOTO KENANGAN MELAYANG ================= */
+#lapisan-foto {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;   /* supaya galaksi tetap bisa digeser */
+  overflow: hidden;
+  z-index: 5;
+}
+
+.foto-melayang {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid #ff7eb6;
+  box-shadow: 0 0 18px rgba(255, 60, 140, 0.8);
+  background: #2a0a18 center / cover no-repeat;
+  pointer-events: auto;   /* foto bisa diklik */
+  cursor: pointer;
+  display: none;
+  will-change: transform;
+}
+
+.foto-melayang .cadangan {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.foto-melayang .lencana {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  color: #ff2d6f;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: berdetak 1.2s ease-in-out infinite;
+}
+
+/* ================= PETUNJUK & TOMBOL MUSIK ================= */
+#petunjuk {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 200, 225, 0.75);
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 1s;
+  pointer-events: none;
+}
+
+#petunjuk.tampil {
+  opacity: 1;
+}
+
+#tombol-musik {
+  position: fixed;
+  right: 16px;
+  top: 16px;
+  z-index: 20;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 126, 182, 0.5);
+  background: rgba(40, 8, 22, 0.6);
+  color: #ffb3d1;
+  font-size: 18px;
+  cursor: pointer;
+  display: none;
+}
+
+#tombol-musik.mati {
+  opacity: 0.4;
+}
+
+/* ================= KARTU PESAN ================= */
+#modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+#modal.buka {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.kartu-pesan {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  padding: 18px 18px 24px;
+  text-align: center;
+  border-radius: 20px;
+  background: linear-gradient(170deg, #3a0d1f, #170510);
+  border: 1px solid rgba(255, 120, 170, 0.3);
+  box-shadow: 0 0 40px rgba(255, 50, 120, 0.25);
+  transform: scale(0.85);
+  transition: transform 0.4s;
+}
+
+#modal.buka .kartu-pesan {
+  transform: scale(1);
+}
+
+.hati-atas {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ff7eb6;
+  font-size: 22px;
+}
+
+#modal-foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #2a0a18;
+}
+
+#modal-judul {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin: 14px 0 8px;
+  color: #fff0f5;
+}
+
+#modal-pesan {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #e7b3c8;
+  margin-bottom: 18px;
+}
+
+#tombol-kembali {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 9px 24px;
+  border-radius: 999px;
+  border: 1px solid #ff7eb6;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ================= ANIMASI ================= */
+@keyframes muncul {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes berdetak {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.12); }
+}
